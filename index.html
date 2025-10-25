@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRUPO ENIGMA - Sistema de Cifrado</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-icon">🔐</span>
+                GRUPO ENIGMA - SISTEMA DE CIFRADO
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Principal -->
+    <header class="header-principal">
+        <div class="container">
+            <h1>GRUPO ENIGMA</h1>
+            <p class="lead">Sistema Avanzado de Cifrado</p>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <div class="content-grid">
+            <!-- Columna Principal -->
+            <div class="main-column">
+                <!-- Tarjeta de Cifrado -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🔐 Procesador de Texto</h2>
+                        <p>Cifra o descifra tus mensajes con múltiples algoritmos</p>
+                    </div>
+
+                    <div class="card-body">
+                        <!-- Texto a procesar -->
+                        <div class="form-group">
+                            <label for="inputTexto">📝 Tu Mensaje:</label>
+                            <textarea id="inputTexto" rows="4" placeholder="Escribe aquí el texto que deseas cifrar o descifrar..."></textarea>
+                        </div>
+
+                        <!-- Selector de Algoritmo -->
+                        <div class="form-group">
+                            <label for="selectAlgoritmo">🔧 Algoritmo de Cifrado:</label>
+                            <select id="selectAlgoritmo">
+                                <option value="cesar">Cifrado César</option>
+                                <option value="atbash">Cifrado Atbash</option>
+                                <option value="vigenere">Cifrado Vigenère</option>
+                            </select>
+                        </div>
+
+                        <!-- Controles dinámicos -->
+                        <div class="controls-grid">
+                            <!-- Panel Desplazamiento -->
+                            <div id="panelDesplazamiento" class="control-panel">
+                                <div class="form-group">
+                                    <label for="inputDesplazamiento">🎯 Desplazamiento:</label>
+                                    <input type="number" id="inputDesplazamiento" min="1" max="25" value="3">
+                                    <small>Número entre 1 y 25</small>
+                                </div>
+                            </div>
+
+                            <!-- Panel Clave -->
+                            <div id="panelClave" class="control-panel hidden">
+                                <div class="form-group">
+                                    <label for="inputClave">🔑 Clave:</label>
+                                    <input type="text" id="inputClave" placeholder="Ingresa la clave...">
+                                    <small>Usa solo letras (A-Z)</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acción -->
+                        <div class="form-group">
+                            <label>⚡ Acción:</label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="accion" value="cifrar" checked>
+                                    <span class="radio-custom"></span>
+                                    Cifrar
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="accion" value="descifrar">
+                                    <span class="radio-custom"></span>
+                                    Descifrar
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="button-group">
+                            <button id="btnProcesar" class="btn btn-primary">
+                                <span class="btn-icon">🔒</span>
+                                Procesar Mensaje
+                            </button>
+                            <button id="btnLimpiar" class="btn btn-secondary">
+                                <span class="btn-icon">🔄</span>
+                                Limpiar Todo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resultados -->
+                <div id="panelResultado" class="card hidden">
+                    <div class="card-header">
+                        <h2>✅ Resultado del Procesamiento</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="result-grid">
+                            <div class="result-box">
+                                <label>📄 Texto Original:</label>
+                                <div id="resultadoOriginal" class="result-text"></div>
+                            </div>
+                            <div class="result-box">
+                                <label>🔏 Texto Procesado:</label>
+                                <div id="resultadoProcesado" class="result-text"></div>
+                            </div>
+                        </div>
+                        <div class="result-info">
+                            <div class="info-badge">
+                                <strong>📊 Información:</strong>
+                                <div id="infoAlgoritmo"></div>
+                                <div id="infoAccion"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ejemplos -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💡 Ejemplos para Probar</h2>
+                        <p>Prueba estos ejemplos con diferentes algoritmos</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="examples-grid">
+                            <div class="example-card">
+                                <h4>🔒 Cifrado César (Desplazamiento 3)</h4>
+                                <ul>
+                                    <li><strong>HOLA</strong> → <span class="ejemplo">KROD</span></li>
+                                    <li><strong>abc</strong> → <span class="ejemplo">def</span></li>
+                                    <li><strong>Bienvenido</strong> → <span class="ejemplo">Elhqyhqgr</span></li>
+                                </ul>
+                            </div>
+                            <div class="example-card">
+                                <h4>🔄 Cifrado Atbash</h4>
+                                <ul>
+                                    <li><strong>HOLA</strong> → <span class="ejemplo">SLOZ</span></li>
+                                    <li><strong>abc</strong> → <span class="ejemplo">zyx</span></li>
+                                    <li><strong>ZEBRA</strong> → <span class="ejemplo">AVYIZ</span></li>
+                                </ul>
+                            </div>
+                            <div class="example-card">
+                                <h4>🔑 Cifrado Vigenère (Clave: KEY)</h4>
+                                <ul>
+                                    <li><strong>HOLA</strong> → <span class="ejemplo">ROSC</span></li>
+                                    <li><strong>MENSAJE</strong> → <span class="ejemplo">WIQSWMK</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Lateral -->
+            <div class="sidebar-column">
+                <!-- Equipo -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>👥 Nuestro Equipo</h2>
+                        <p>Grupo Enigma - Desarrollo</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="team-list">
+                            <div class="team-member">
+                                <img src="images/rudy.jpg" alt="Rudy Cuaquira" class="member-photo" onerror="this.src='https://via.placeholder.com/60x60/2563eb/FFFFFF?text=RC'">
+                                <div class="member-info">
+                                    <div class="member-name">Rudy Cuaquira</div>
+                                    <div class="member-role">Líder del Proyecto</div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="images/susan.jpg" alt="Susan Clemente" class="member-photo" onerror="this.src='https://via.placeholder.com/60x60/7c3aed/FFFFFF?text=SC'">
+                                <div class="member-info">
+                                    <div class="member-name">Susan Clemente</div>
+                                    <div class="member-role">Diseñadora UI/UX</div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="images/laura.jpg" alt="Laura Rivero" class="member-photo" onerror="this.src='https://via.placeholder.com/60x60/06b6d4/FFFFFF?text=LR'">
+                                <div class="member-info">
+                                    <div class="member-name">Laura Rivero</div>
+                                    <div class="member-role">Especialista en Seguridad</div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="images/carlos.jpg" alt="Carlos Balcazar" class="member-photo" onerror="this.src='https://via.placeholder.com/60x60/10b981/FFFFFF?text=CB'">
+                                <div class="member-info">
+                                    <div class="member-name">Carlos Balcazar</div>
+                                    <div class="member-role">Arquitecto de Software</div>
+                                </div>
+                            </div>
+                            <div class="team-member">
+                                <img src="images/samuel.jpg" alt="Samuel Poma" class="member-photo" onerror="this.src='https://via.placeholder.com/60x60/f59e0b/FFFFFF?text=SP'">
+                                <div class="member-info">
+                                    <div class="member-name">Samuel Poma</div>
+                                    <div class="member-role">Desarrollador Frontend</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📚 Algoritmos Disponibles</h2>
+                        <p>Características de cada método</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-content">
+                            <div class="algorithm-info">
+                                <h4>🔐 Cifrado César</h4>
+                                <p><strong>Simplicidad:</strong> Desplaza cada letra un número fijo.</p>
+                                <p><strong>Seguridad:</strong> Baja - 25 claves posibles.</p>
+                            </div>
+                            <div class="algorithm-info">
+                                <h4>🔄 Cifrado Atbash</h4>
+                                <p><strong>Simplicidad:</strong> Invierte el alfabeto (A=Z, B=Y).</p>
+                                <p><strong>Seguridad:</strong> Muy baja - 1 clave.</p>
+                            </div>
+                            <div class="algorithm-info">
+                                <h4>🔑 Cifrado Vigenère</h4>
+                                <p><strong>Simplicidad:</strong> Usa palabra clave variable.</p>
+                                <p><strong>Seguridad:</strong> Media - Más seguro.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Grupo Enigma - Universidad Privada Domingo Savio</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
